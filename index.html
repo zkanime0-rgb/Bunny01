@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>For Bunny — Ki Koro</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-1: #0f0b10;
+    --bg-2: #1b0f18;
+    --card: rgba(255,255,255,0.02);
+    --muted: #cfc6cb;
+    --accent: #ff6b81;
+    --accent-2: #ffa6b4;
+    --glass: rgba(255,255,255,0.03);
+    --glow: 0 18px 60px rgba(255,107,129,0.07);
+    --max-width: 1100px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background:
+      radial-gradient(1000px 400px at 10% 10%, rgba(255,107,129,0.03), transparent),
+      linear-gradient(180deg,var(--bg-1),var(--bg-2));
+    color:#fff;-webkit-font-smoothing:antialiased;}
+  a{color:inherit}
+  .page{max-width:var(--max-width);margin:26px auto;padding:18px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));box-shadow:var(--glow);overflow:hidden}
+  header{display:flex;gap:18px;align-items:center;padding:22px 18px;border-bottom:1px solid rgba(255,255,255,0.02)}
+  .avatar{width:110px;height:110px;border-radius:16px;overflow:hidden;flex:0 0 110px;border:3px solid rgba(255,255,255,0.04);background:linear-gradient(135deg,#2b0b14,#401222);cursor:pointer;transition:transform .28s}
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .avatar:hover{transform:scale(1.04) rotate(-1.5deg)}
+  .headcontent h1{font-family:'Sacramento',cursive;font-size:34px;margin:0;color:#ffb6c1;text-shadow:0 4px 18px rgba(255,107,129,0.12);animation:pulse 3s infinite}
+  .headcontent p{margin:6px 0 0;color:var(--muted);font-size:14px}
+  .logo{margin-left:auto;color:var(--accent);font-weight:700;font-size:16px}
+
+  .hero{padding:18px 20px;text-align:center;border-top:1px solid rgba(255,255,255,0.02);border-bottom:1px solid rgba(255,255,255,0.02)}
+  .hero .quote{font-size:16px;color:var(--muted);opacity:0.95}
+
+  .cols{display:flex;gap:20px;padding:20px}
+  .left{flex:1;min-width:300px}
+  .right{width:360px;flex:0 0 360px}
+
+  .card{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 8px 28px rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.02);overflow:hidden}
+  .conv{max-height:640px;overflow:auto;padding:10px;border-radius:10px;scroll-behavior:smooth}
+  .bubble{max-width:78%;padding:12px 14px;border-radius:14px;margin:12px 0;position:relative;line-height:1.35;opacity:0;transform:translateY(12px);transition:all .36s cubic-bezier(.2,.9,.3,1)}
+  .bubble.visible{opacity:1;transform:none}
+  .bubble.you{margin-left:auto;background:linear-gradient(90deg, rgba(255,110,135,0.06), rgba(255,200,210,0.02));border:1px solid rgba(255,110,135,0.06)}
+  .bubble.her{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,0,80,0.01));border:1px solid rgba(255,255,255,0.02)}
+  .meta{display:block;font-size:12px;color:var(--muted);margin-top:8px;opacity:0.95}
+  .bubble:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(255,107,129,0.06)}
+  .bubble .react{position:absolute;right:8px;top:-10px;font-size:14px;opacity:0;transform:translateY(6px);transition:all .25s}
+  .bubble.her:hover .react{opacity:1;transform:translateY(0)}
+  .bubble.you .react{left:8px;right:auto}
+
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .gallery a{display:block;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);background:#121212}
+  .gallery img{width:100%;height:170px;object-fit:cover;display:block;transition:transform .36s,filter .36s}
+  .gallery a:hover img{transform:scale(1.06);filter:brightness(1.06)}
+  /* last big image spans full width and keeps same height for visual balance */
+  .gallery a.last{grid-column:1 / -1}
+  @media (max-width:880px){ .gallery{grid-template-columns:repeat(2,1fr)} .gallery img{height:150px} }
+  @media (max-width:520px){ .gallery{grid-template-columns:1fr} .gallery img{height:200px} }
+
+  .love-meter{height:12px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden;margin:12px 0}
+  .love-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width 1.2s ease-out}
+  .pill{display:inline-block;background:linear-gradient(90deg,#fff0f6,#fff);color:#b2003a;padding:8px 12px;border-radius:999px;margin:6px 6px 0 0;font-size:13px;cursor:pointer;transition:transform .18s}
+  .pill:hover{transform:translateY(-4px)}
+
+  .controls{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .btn{padding:10px 12px;border-radius:10px;border:0;font-weight:700;cursor:pointer;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff}
+  .btn.ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.03)}
+
+  .spark{position:fixed;pointer-events:none;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#fff,#ffb6c1);mix-blend-mode:screen;opacity:.9;z-index:9999;transform:translate(-50%,-50%)}
+
+  .floating-heart{position:fixed;font-size:20px;pointer-events:none;z-index:9998;animation:floatUp 3000ms linear forwards}
+  @keyframes floatUp{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-240px) scale(.9);opacity:0}}
+
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 10000; }
+  .modal .imgwrap { max-width: 90%; max-height: 90%; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 100px rgba(0,0,0,0.6); }
+  .modal img { width: 100%; height: auto; display:block; }
+
+  .pulse-title { display:inline-block; animation:pulse 3s infinite; }
+  @keyframes pulse { 0%{transform:scale(1);filter:brightness(1)} 50%{transform:scale(1.02);filter:brightness(1.08)} 100%{transform:scale(1);filter:brightness(1)} }
+
+  /* small responsive tweaks */
+  @media (max-width:980px){ .cols{flex-direction:column} .right{width:auto} .avatar{display:none} }
+  .conv::-webkit-scrollbar{width:8px} .conv::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.06);border-radius:8px}
+  .tiny { font-size:12px; color:var(--muted) }
+</style>
+</head>
+<body>
+  <div class="page" id="page">
+    <header>
+      <div class="avatar" id="avatarWrap" title="tap/click to cycle photos">
+        <img id="avatarImg" src="https://i.ibb.co/DD9gfzqs/IMG-20251022-083713-074.jpg" alt="Bunny">
+      </div>
+      <div class="headcontent">
+        <h1 class="pulse-title">Bunny ✨</h1>
+        <p>Ki koro? — this page is for you</p>
+      </div>
+      <div class="logo">♡ zabir</div>
+    </header>
+
+    <div class="hero">
+      <p class="quote tiny">You make quiet nights loud — a tiny place to keep our stupid, soft chaos.</p>
+    </div>
+
+    <div class="cols">
+      <div class="left">
+        <div class="card">
+          <h3 style="margin:0 0 8px 0">Conversation Wall</h3>
+          <div class="conv" id="conv">
+            <!-- Chat content from "ki koro" → "good" (order preserved) -->
+            <div class="bubble you" data-text="ki koro">ki koro<span class="meta">— Zabir</span><div class="react">👍</div></div>
+            <div class="bubble her" data-text="bashay ashlam, my everything hurts">bashay ashlam, my everything hurts<span class="meta">— Bunny</span><div class="react">💗</div></div>
+            <div class="bubble you" data-text="Hurting, huh? I could either offer sympathy or make fun of you. Pick one.">Hurting, huh? I could either offer sympathy or make fun of you. Pick one.<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="how about kys">how about kys<span class="meta">— Bunny</span><div class="react">😢</div></div>
+            <div class="bubble you" data-text="Tempting offer, but then who would keep you entertained?">Tempting offer, but then who would keep you entertained?<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="at least i'm eating, a bread">at least i'm eating, a bread<span class="meta">— Bunny</span><div class="react">💗</div></div>
+            <div class="bubble you" data-text="eat something nutritious">eat something nutritious<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="hey at least its something">hey at least its something<span class="meta">— Bunny</span><div class="react">🙂</div></div>
+            <div class="bubble you" data-text="Right, and a single drop of water counts as hydration too?">Right, and a single drop of water counts as hydration too?<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="this argument is pointless i will die anyways">this argument is pointless i will die anyways<span class="meta">— Bunny</span><div class="react">😭</div></div>
+            <div class="bubble you" data-text="how">how<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="i will kms">i will kms<span class="meta">— Bunny</span><div class="react">😰</div></div>
+            <div class="bubble you" data-text="keno">keno<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="because my back hurts, my thighs hurts, my shoulders hurts">because my back hurts, my thighs hurts, my shoulders hurts<span class="meta">— Bunny</span><div class="react">😣</div></div>
+            <div class="bubble you" data-text="Maybe—just maybe—the solution is food, water, and sleep">Maybe—just maybe—the solution is food, water, and sleep<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="i refuse to believe">i refuse to believe<span class="meta">— Bunny</span><div class="react">😒</div></div>
+            <div class="bubble her" data-text="stop lecturing me pls im not typing anymore">stop lecturing me pls im not typing anymore<span class="meta">— Bunny</span></div>
+
+            <div class="bubble her" data-text="i was making mom pay for her mistakes">i was making mom pay for her mistakes<span class="meta">— Bunny</span></div>
+            <div class="bubble you" data-text="Poor woman, what unspeakable horrors have you unleashed upon her?">Poor woman, what unspeakable horrors have you unleashed upon her?<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="Bwahahahah">Bwahahahah<span class="meta">— Bunny</span></div>
+
+            <div class="bubble her" data-text="how do i look">how do i look<span class="meta">— Bunny</span></div>
+            <div class="bubble you" data-text="like a masterpiece painted by chaos and a little bit of madness">like a masterpiece painted by chaos and a little bit of madness<span class="meta">— Zabir</span></div>
+
+            <div class="bubble her" data-text="did it work?">did it work?<span class="meta">— Bunny</span></div>
+            <div class="bubble you" data-text="well played">well played<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="mwah">mwah<span class="meta">— Bunny</span><div class="react">💗</div></div>
+            <div class="bubble you" data-text="but i'm not that easy to break nvm i'll bite">but i'm not that easy to break nvm i'll bite<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="🎀 youre one cutie">🎀 youre one cutie<span class="meta">— Bunny</span><div class="react">💗</div></div>
+
+            <div class="bubble her" data-text="ZABIR, WHY IS EVERYTHING PISSING ME OFF">ZABIR, WHY IS EVERYTHING PISSING ME OFF<span class="meta">— Bunny</span></div>
+            <div class="bubble you" data-text="I'd say take a deep breath, but I know you'd probably get pissed off at that suggestion too.">I'd say take a deep breath, but I know you'd probably get pissed off at that suggestion too.<span class="meta">— Zabir</span></div>
+
+            <div class="bubble you" data-text="wyd">wyd<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="strip dance">strip dance<span class="meta">— Bunny</span></div>
+            <div class="bubble you" data-text="I'd say 'prove it,' but I have a feeling you'd actually do it">I'd say 'prove it,' but I have a feeling you'd actually do it<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="awe, i set up the camera eto koshto kore">awe, i set up the camera eto koshto kore<span class="meta">— Bunny</span></div>
+            <div class="bubble you" data-text="go on then, don't disappoint your only audience">go on then, don't disappoint your only audience<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="fuck you, ami notification theke reply dicchilam and saw this and got scared">fuck you, ami notification theke reply dicchilam and saw this and got scared<span class="meta">— Bunny</span></div>
+            <div class="bubble you" data-text="dw i have access to your phone camera">dw i have access to your phone camera<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="😭😭😭what">😭😭😭what<span class="meta">— Bunny</span></div>
+            <div class="bubble you" data-text="mb, just pretend i didn't say anything">mb, just pretend i didn't say anything<span class="meta">— Zabir</span></div>
+
+            <div class="bubble her" data-text="idk about you, but i know what i saw and i miss them">idk about you, but i know what i saw and i miss them<span class="meta">— Bunny</span></div>
+            <div class="bubble you" data-text="You saw, you liked, you missed—sounds like a you problem.">You saw, you liked, you missed—sounds like a you problem.<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="i definitely know how to solve my problems, you've underestimated me enough cutie">i definitely know how to solve my problems, you've underestimated me enough cutie<span class="meta">— Bunny</span></div>
+            <div class="bubble you" data-text="i'd be offended, but 'cutie' softened the blow.">i'd be offended, but 'cutie' softened the blow.<span class="meta">— Zabir</span></div>
+
+            <div class="bubble her" data-text="i tried to sleep but i ended up with 3 thermals of coffee and now i'm ovulating and excited, you're in danger">i tried to sleep but i ended up with 3 thermals of coffee and now i'm ovulating and excited, you're in danger<span class="meta">— Bunny</span></div>
+            <div class="bubble you" data-text="Should I be flattered or deeply concerned for my well-being?">Should I be flattered or deeply concerned for my well-being?<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="run">run<span class="meta">— Bunny</span></div>
+            <div class="bubble you" data-text="you're so cute">you're so cute<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="is that sarcasm?">is that sarcasm?<span class="meta">— Bunny</span></div>
+            <div class="bubble you" data-text="Wouldn't you like to know, little detective.">Wouldn't you like to know, little detective.<span class="meta">— Zabir</span></div>
+
+            <div class="bubble her" data-text="I am caffeine high">I am caffeine high<span class="meta">— Bunny</span></div>
+            <div class="bubble you" data-text="can't wait for the caffeine crash, gonna be fun">can't wait for the caffeine crash, gonna be fun<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="You're not supposed to be excited">You're not supposed to be excited<span class="meta">— Bunny</span></div>
+            <div class="bubble you" data-text="i should be scared shouldn't i? too bad im not.">i should be scared shouldn't i? too bad im not.<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="I don't think it means you're up for it">I don't think it means you're up for it<span class="meta">— Bunny</span></div>
+            <div class="bubble you" data-text="up for what chaos bunny">up for what chaos bunny<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="Don't call me that, I get butterflies">Don't call me that, I get butterflies<span class="meta">— Bunny</span></div>
+            <div class="bubble you" data-text="interesting reaction, what happens if i whisper it.">interesting reaction, what happens if i whisper it.<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="Smth close to orgasm">Smth close to orgasm<span class="meta">— Bunny</span></div>
+            <div class="bubble you" data-text="wow, who knew two little words could make you this weak, chaos bunny">wow, who knew two little words could make you this weak, chaos bunny<span class="meta">— Zabir</span></div>
+            <div class="bubble her" data-text="I am really high, I have 0 control atm">I am really high, I have 0 control atm<span class="meta">— Bunny</span></div>
+            <div class="bubble you" data-text="good">good<span class="meta">— Zabir</span></div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center">
+            <button class="btn" id="heartBtn">Make it rain ❤️</button>
+            <button class="btn ghost" id="confettiBtn">Confetti</button>
+            <button class="btn ghost" id="saveBtn">Save chat</button>
+            <div style="margin-left:auto;color:var(--muted);font-size:13px">Click a message to copy</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3 style="margin:0 0 8px 0">Our Moments</h3>
+          <p style="margin:0 0 10px 0;color:var(--muted);font-size:13px">All images same size — click to open full</p>
+          <div class="gallery" id="gallery">
+            <a href="https://i.ibb.co/DD9gfzqs/IMG-20251022-083713-074.jpg" target="_blank"><img src="https://i.ibb.co/DD9gfzqs/IMG-20251022-083713-074.jpg" alt="1"></a>
+            <a href="https://i.ibb.co/xtvYHbJH/IMG-20251022-083706-916.jpg" target="_blank"><img src="https://i.ibb.co/xtvYHbJH/IMG-20251022-083706-916.jpg" alt="2"></a>
+            <a href="https://i.ibb.co/jPCrW9Y4/IMG-20251012-144912-316.jpg" target="_blank"><img src="https://i.ibb.co/jPCrW9Y4/IMG-20251012-144912-316.jpg" alt="3"></a>
+            <a href="https://i.ibb.co/N6X3z48f/IMG-20251012-144910-358.jpg" target="_blank"><img src="https://i.ibb.co/N6X3z48f/IMG-20251012-144910-358.jpg" alt="4"></a>
+            <a class="last" href="https://i.ibb.co/JwsjyZvx/Screenshot-2025-10-22-20-24-29-57-e55d67e6190e80b161828c9e2aa77e01.jpg" target="_blank"><img src="https://i.ibb.co/JwsjyZvx/Screenshot-2025-10-22-20-24-29-57-e55d67e6190e80b161828c9e2aa77e01.jpg" alt="5"></a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="right">
+        <div class="card">
+          <h3 style="margin:0 0 8px 0">Why Bunny?</h3>
+          <p style="margin:0;color:var(--muted);font-size:13px">Soft, chaotic, loud—my favorite contradictions.</p>
+          <div class="love-meter"><div class="love-fill" id="loveFill"></div></div>
+          <div style="margin-top:8px">
+            <span class="pill">2AM talks</span>
+            <span class="pill">Caffeine chaos</span>
+            <span class="pill">That dramatic pout</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h3 style="margin:0 0 8px 0">Mini Actions</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" onclick="copyLove()">Copy love note</button>
+            <button class="btn ghost" onclick="downloadNote()">Download note</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h3 style="margin:0 0 8px 0">Interact</h3>
+          <p style="margin:0;color:var(--muted);font-size:13px">Hover Bunny's bubbles for a heart. Click any to copy text. Tap avatar to cycle photos.</p>
+        </div>
+      </aside>
+    </div>
+
+    <footer style="padding:12px 18px;text-align:center;color:#cbb">Made with chaos & care — zabir ♡ bunny</footer>
+  </div>
+
+  <!-- Image modal -->
+  <div id="modal" class="modal" style="display:none" aria-hidden="true">
+    <div class="imgwrap" id="modalWrap"><img id="modalImg" src="" alt="full"></div>
+  </div>
+
+<script>
+/* ---------- Utilities ---------- */
+function $(sel){return document.querySelector(sel)}
+function $all(sel){return Array.from(document.querySelectorAll(sel))}
+
+/* ---------- 1) Staggered reveal of bubbles ---------- */
+(function reveal(){
+  const bubbles = $all('.conv .bubble');
+  bubbles.forEach((b,i)=>{
+    setTimeout(()=> b.classList.add('visible'), 180 + i*80);
+  });
+  // after reveal animate love-meter
+  setTimeout(()=> { document.getElementById('loveFill').style.width = '96%'; }, 180 + bubbles.length*80 + 300);
+  // auto-scroll to bottom when done
+  setTimeout(()=> { const c = $('#conv'); c.scrollTop = c.scrollHeight; }, 180 + bubbles.length*80 + 500);
+})();
+
+/* ---------- 2) Click-to-copy messages + micro-pulse ---------- */
+$all('.conv .bubble').forEach(b=>{
+  b.addEventListener('click', (e)=>{
+    if(e.target.closest('button')) return;
+    const text = (b.dataset.text || b.innerText || b.textContent).replace(/\n/g,' ').trim();
+    if(navigator.clipboard) navigator.clipboard.writeText(text);
+    b.animate([{transform:'scale(1)'},{transform:'scale(.98)'},{transform:'scale(1)'}], {duration:160});
+  });
+});
+
+/* ---------- 3) Small react click on .react ---------- */
+$all('.bubble .react').forEach(r=>{
+  r.addEventListener('click', (e)=>{
+    const emoji = r.textContent || '💗';
+    const b = r.closest('.bubble');
+    const f = document.createElement('div');
+    f.textContent = emoji;
+    f.style.position='absolute'; f.style.right='8px'; f.style.top='-28px'; f.style.fontSize='16px'; f.style.opacity='1';
+    b.appendChild(f);
+    setTimeout(()=> { f.style.opacity='0'; }, 500);
+    setTimeout(()=> { f.remove(); }, 900);
+    e.stopPropagation();
+  });
+});
+
+/* ---------- 4) Heart rain ---------- */
+let heartInt = null;
+function makeHeart(){
+  const h = document.createElement('div');
+  h.className = 'floating-heart';
+  h.textContent = '💗';
+  h.style.left = (8 + Math.random()*84) + 'vw';
+  h.style.top = (82 + Math.random()*18) + 'vh';
+  h.style.fontSize = (12 + Math.random()*30) + 'px';
+  document.body.appendChild(h);
+  setTimeout(()=> h.remove(), 3000);
+}
+$('#heartBtn').addEventListener('click', ()=>{
+  if(!heartInt){
+    heartInt = setInterval(makeHeart, 140);
+    $('#heartBtn').textContent = 'Stop hearts';
+  } else {
+    clearInterval(heartInt); heartInt = null; $('#heartBtn').textContent = 'Make it rain ❤️';
+  }
+});
+
+/* ---------- 5) Confetti ---------- */
+$('#confettiBtn').addEventListener('click', ()=>{
+  for(let i=0;i<28;i++){
+    const d = document.createElement('div');
+    d.style.position='fixed';
+    d.style.left = (20+Math.random()*60)+'vw';
+    d.style.top = (30+Math.random()*40)+'vh';
+    d.style.width='10px'; d.style.height='10px'; d.style.borderRadius='6px';
+    d.style.background = ['#ff6b81','#ffa6b4','#ffb6c1','#ffd3b6'][Math.floor(Math.random()*4)];
+    d.style.zIndex=9998; d.style.opacity=0.98;
+    document.body.appendChild(d);
+    const dur = 1000+Math.random()*900;
+    d.animate([{transform:'translateY(0) rotate(0deg)',opacity:1},{transform:'translateY(-260px) rotate(360deg)',opacity:0}],{duration:dur,easing:'cubic-bezier(.2,.8,.2,1)'});
+    setTimeout(()=> d.remove(), dur+200);
+  }
+});
+
+/* ---------- 6) Save chat to .txt ---------- */
+$('#saveBtn').addEventListener('click', ()=>{
+  const items = $all('.conv .bubble');
+  const lines = items.map(b=>{
+    const who = b.classList.contains('you')? 'Zabir' : 'Bunny';
+    const text = (b.dataset.text || b.innerText || b.textContent).replace(/\n/g,' ').trim();
+    return who + ': ' + text;
+  }).join('\\n\\n');
+  const blob = new Blob([lines], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'bunny_chat.txt'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+});
+
+/* ---------- 7) Copy / Download small love note ---------- */
+function copyLove(){
+  const t = "To my Bunny\\n\\nYou are the calm in my chaos and the spark in my black coffee. Always yours.\\n\\n— Zabir";
+  if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=> alert('Love note copied'));
+}
+function downloadNote(){
+  const t = "To my Bunny\\n\\nYou are the calm in my chaos and the spark in my black coffee. Always yours.\\n\\n— Zabir";
+  const b = new Blob([t],{type:'text/plain'}); const url=URL.createObjectURL(b);
+  const a=document.createElement('a'); a.href=url; a.download='For_Bunny.txt'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+window.copyLove = copyLove; window.downloadNote = downloadNote;
+
+/* ---------- 8) Avatar cycle ---------- */
+const avatarImg = $('#avatarImg');
+const avatarWrap = $('#avatarWrap');
+const avatarList = [
+  "https://i.ibb.co/DD9gfzqs/IMG-20251022-083713-074.jpg",
+  "https://i.ibb.co/xtvYHbJH/IMG-20251022-083706-916.jpg",
+  "https://i.ibb.co/jPCrW9Y4/IMG-20251012-144912-316.jpg",
+  "https://i.ibb.co/N6X3z48f/IMG-20251012-144910-358.jpg",
+  "https://i.ibb.co/JwsjyZvx/Screenshot-2025-10-22-20-24-29-57-e55d67e6190e80b161828c9e2aa77e01.jpg"
+];
+let ai = 0;
+avatarWrap.addEventListener('click', ()=>{ ai=(ai+1)%avatarList.length; avatarImg.src = avatarList[ai]; });
+
+/* ---------- 9) Sparkle cursor trail (subtle) ---------- */
+(function sparkle(){
+  let last = 0;
+  document.addEventListener('mousemove', e=>{
+    const now = Date.now();
+    if(now - last < 25) return;
+    last = now;
+    const s = document.createElement('div');
+    s.className = 'spark';
+    s.style.left = (e.clientX) + 'px';
+    s.style.top = (e.clientY) + 'px';
+    s.style.opacity = 0.95;
+    document.body.appendChild(s);
+    setTimeout(()=> s.style.opacity = 0, 80);
+    setTimeout(()=> s.remove(), 900);
+  });
+})();
+
+/* ---------- 10) Modal for gallery expanded images ---------- */
+const modal = $('#modal'), modalImg = $('#modalImg'), modalWrap = $('#modalWrap');
+$all('.gallery a').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    e.preventDefault();
+    const href = a.href;
+    modalImg.src = href;
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden','false');
+  });
+});
+modal.addEventListener('click', (e)=>{
+  if(e.target === modal || e.target === modalWrap) {
+    modal.style.display='none'; modal.setAttribute('aria-hidden','true'); modalImg.src='';
+  }
+});
+
+/* ---------- 11) Gallery uniform image preloader (keeps sizes consistent) ---------- */
+(function preloadGallery(){
+  $all('.gallery img').forEach(img=>{
+    const i = new Image();
+    i.src = img.src;
+  });
+})();
+
+/* ---------- 12) Small decorative floating particles that slowly animate (background) ---------- */
+(function particles(){
+  const N = 14;
+  for(let i=0;i<N;i++){
+    const p = document.createElement('div');
+    p.style.position='fixed';
+    p.style.left = (Math.random()*100) + 'vw';
+    p.style.top = (Math.random()*100) + 'vh';
+    p.style.width = (6 + Math.random()*16) + 'px';
+    p.style.height = p.style.width;
+    p.style.background = 'radial-gradient(circle, rgba(255,182,193,0.08), rgba(255,182,193,0.02))';
+    p.style.borderRadius = '50%';
+    p.style.pointerEvents = 'none';
+    p.style.zIndex = 1;
+    p.style.opacity = 0.9;
+    document.body.appendChild(p);
+    // animate float
+    const dur = 6000 + Math.random()*9000;
+    p.animate([{transform:'translateY(0)'},{transform:`translateY(${ -30 - Math.random()*200 }px)`}],{duration:dur, iterations:Infinity, direction:'alternate', easing:'ease-in-out'});
+  }
+})();
+
+/* ---------- 13) Auto-scroll chat to bottom when user focuses the window ---------- */
+window.addEventListener('focus', ()=> { const c = $('#conv'); c.scrollTop = c.scrollHeight; });
+
+/* ---------- 14) Accessibility: keyboard close modal on Esc ---------- */
+document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ if(modal.style.display === 'flex'){ modal.style.display='none'; modalImg.src=''; modal.setAttribute('aria-hidden','true'); } } });
+
+</script>
+</body>
+</html>
